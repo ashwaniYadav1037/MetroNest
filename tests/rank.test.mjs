@@ -1,0 +1,16 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {rank,defaults,monthly,upfront,validateListing,dedupe} from '../lib/rank.mjs';import {snapshots} from './fixtures.mjs';
+test('known monthly cost includes maintenance',()=>assert.equal(monthly(snapshots[2]),25000));
+test('upfront includes deposit and monthly cost',()=>assert.equal(upfront(snapshots[2]),85000));
+test('missing maintenance is unknown upfront',()=>assert.equal(upfront(snapshots[5]),null));
+test('budget filters by known monthly sum',()=>assert.deepEqual(rank(snapshots,{...defaults,budget:18000}).map(l=>l.id),['test-b','test-a']));
+test('city and bhk filters',()=>assert.equal(rank(snapshots,{...defaults,city:'Noida',bhk:'2'}).length,2));
+test('unknown commute is not treated as zero',()=>assert.equal(rank(snapshots,defaults)[0].factors[1][1],null));
+test('live commute affects ranking',()=>{const p={...defaults,weights:{price:0,commute:100,amenities:0,area:0}};assert.equal(rank(snapshots,p,{'test-a':10,'test-b':30})[0].id,'test-a')});
+test('missing deposit produces evidence flags',()=>assert.ok(rank([{...snapshots[0],deposit:null}],defaults)[0].evidence.some(e=>e.text.includes('Deposit unknown'))));
+test('valid source data',()=>snapshots.forEach(x=>assert.ok(validateListing(x))));
+test('invalid source rejected',()=>assert.throws(()=>validateListing({...snapshots[0],source:'javascript:alert(1)'})));
+test('negative rent rejected',()=>assert.throws(()=>validateListing({...snapshots[0],rent:-100})));
+test('dedup targets source reference',()=>assert.equal(dedupe([snapshots[0],snapshots[0]]).length,1));
+test('amenity preference used only when requested',()=>assert.equal(rank(snapshots,defaults)[0].factors[2][1],null));
+test('zero weighting yields unavailable score',()=>assert.equal(rank(snapshots,{...defaults,weights:{price:0,commute:0,amenities:0,area:0}})[0].score,null));
+test('CSV preserves costs and source URLs, escapes spreadsheet formula input',async()=>{const {shortlistCsv}=await import('../lib/rank.mjs');const csv=shortlistCsv([{...snapshots[2],title:'=SUM(1,2)',score:42}]);assert.ok(csv.includes("'=SUM(1,2)"));assert.ok(csv.includes('"25000","42"'));assert.ok(csv.includes(snapshots[2].source));});

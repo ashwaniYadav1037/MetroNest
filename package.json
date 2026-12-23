@@ -1,0 +1,1 @@
+{"name":"metro-nest","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"next dev","build":"next build","start":"next start","test":"node --test tests/*.test.mjs"},"dependencies":{"next":"16.5.3","pg":"^8.16.3","react":"19.3.1","react-dom":"19.3.1"}}
