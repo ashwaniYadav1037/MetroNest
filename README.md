@@ -27,7 +27,7 @@ Configure server-only variables in `.env.local` or Render Environment:
 
 Import an authorized JSON listing file with `node --env-file=.env.local db/import.mjs authorized-listings.json`. Deploy via included Dockerfile or Render blueprint. Never commit credentials.
 
-**Data & readiness:** Live mode starts empty unless authorized data is imported. The private preview shows dated, source-linked listings, not a continuously refreshed feed. No demo listings are bundled in production. Render deployment, PostgreSQL connection and Groq evidence prioritization verified. The database is currently empty; add a source-linked listing to try the workflow. An automatic nationwide feed, Google Routes verification, and production-grade authentication/monitoring remain pending.
+**Data & readiness:** Live mode starts empty unless authorized data is imported. The private preview shows dated, source-linked listings, not a continuously refreshed feed. No demo listings are bundled in production. Render deployment, PostgreSQL connection and Groq evidence prioritization verified. The database is currently empty; add a source-linked listing to try the workflow. Square Yards integration is prepared but disabled pending public-display permission; Google Routes verification, and production-grade authentication/monitoring remain pending.
 
 ## Screenshots
 Actual captures from the private preview (dated listing snapshots, not live availability).
@@ -36,3 +36,6 @@ Actual captures from the private preview (dated listing snapshots, not live avai
 ![Evidence ranking](docs/screenshots/02-evidence-ranking.jpg)
 ![Apartment comparison](docs/screenshots/03-apartment-comparison.jpg)
 ![Listing import](docs/screenshots/04-add-listing.jpg)
+
+### Optional live property search
+The [Square Yards MCP connector](https://sy-mcp.squareyards.com/docs) supports on-demand Indian rental search. MetroNest's adapter is disabled until public-display permission is confirmed. If permission is granted, set the server-only variable `SQUARE_YARDS_PUBLIC_DISPLAY_AUTHORIZED=true` and redeploy. Results are requested on demand, validated for price and provider listing URL, and not saved to the shared database. No API key is required by the connector; live connectivity and result schema still require verification. See `docs/PROVIDER.md`.
