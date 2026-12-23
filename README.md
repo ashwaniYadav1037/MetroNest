@@ -2,7 +2,7 @@
 
 Find and compare rental apartments using budget, location, commute, and amenities. MetroNest ranks listings with transparent weighted scoring, highlights cost trade-offs and potential red flags, and links back to the source.
 
-**[Working preview (owner-only)](https://metronest-rental-workspace.beefyaria32.chatgpt.site)** · Public server deployment pending.
+**[Live application](https://metronest-gyd3.onrender.com)** · [Private walkthrough (owner-only)](https://metronest-rental-workspace.beefyaria32.chatgpt.site)
 
 ## Features
 - Budget, city, furnishing, bedroom and neighborhood filters
@@ -27,7 +27,7 @@ Configure server-only variables in `.env.local` or Render Environment:
 
 Import an authorized JSON listing file with `node --env-file=.env.local db/import.mjs authorized-listings.json`. Deploy via included Dockerfile or Render blueprint. Never commit credentials.
 
-**Data & readiness:** Live mode starts empty unless authorized data is imported. The private preview shows dated, source-linked listings, not a continuously refreshed feed. No demo listings are bundled in production. Live database and AI integration still need credential verification; public production requires a licensed feed, authentication and monitoring.
+**Data & readiness:** Live mode starts empty unless authorized data is imported. The private preview shows dated, source-linked listings, not a continuously refreshed feed. No demo listings are bundled in production. Render deployment, PostgreSQL connection and Groq evidence prioritization verified. The database is currently empty; add a source-linked listing to try the workflow. An automatic nationwide feed, Google Routes verification, and production-grade authentication/monitoring remain pending.
 
 ## Screenshots
 Actual captures from the private preview (dated listing snapshots, not live availability).
