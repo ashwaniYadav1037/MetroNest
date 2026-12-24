@@ -2,7 +2,7 @@
 
 Find and compare rental apartments using budget, location, commute, and amenities. MetroNest ranks listings with transparent weighted scoring, highlights cost trade-offs and potential red flags, and links back to the source.
 
-**[Live application](https://metronest-gyd3.onrender.com)** · [Private walkthrough (owner-only)](https://metronest-rental-workspace.beefyaria32.chatgpt.site)
+**[Live application](https://metronest-gyd3.onrender.com)**
 
 ## Features
 - Budget, city, furnishing, bedroom and neighborhood filters
@@ -38,4 +38,4 @@ Actual captures from the private preview (dated listing snapshots, not live avai
 ![Listing import](docs/screenshots/04-add-listing.jpg)
 
 ### Optional live property search
-The [Square Yards MCP connector](https://sy-mcp.squareyards.com/docs) supports on-demand Indian rental search. MetroNest's adapter is disabled until public-display permission is confirmed. If permission is granted, set the server-only variable `SQUARE_YARDS_PUBLIC_DISPLAY_AUTHORIZED=true` and redeploy. Results are requested on demand, validated for price and provider listing URL, and not saved to the shared database. No API key is required by the connector; live connectivity and result schema still require verification. See `docs/PROVIDER.md`.
+The [Square Yards MCP connector](https://sy-mcp.squareyards.com/docs) supports on-demand Indian rental search. MetroNest's adapter is disabled until public-display permission is confirmed. If permission is granted, set the server-only variable `SQUARE_YARDS_PUBLIC_DISPLAY_AUTHORIZED=true` and redeploy. Results are requested on demand, validated for price and provider listing URL, and not saved to the shared database. No API key is required by the connector; live connectivity and result schema still require verification. See [provider integration and permission requirements](docs/PROVIDER.md).
